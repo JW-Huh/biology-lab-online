@@ -10,7 +10,7 @@ import io, json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEEKS = [
     ('week10', ['README.md', 'worksheet.md', 'ncbi-guide.md']),
-    ('week11', ['README.md', 'worksheet.md', 'report-example.md']),
+    ('week11', ['README.md', 'worksheet.md']),
 ]
 
 for week, files in WEEKS:
