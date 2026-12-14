@@ -53,9 +53,11 @@
 (function () {
   var DOCS = {
     week11: { file: 'README.md', name: '11주차 따라하기' },
-    worksheet: { file: 'worksheet.md', name: '보고서 안내와 기록지' }
+    worksheet: { file: 'worksheet.md', name: '보고서 안내와 기록지' },
+    example: { file: 'report-example.md', name: '보고서 예시' }
   };
-  var BY_FILE = { 'README.md': 'week11', 'worksheet.md': 'worksheet' };
+  var BY_FILE = { 'README.md': 'week11', 'worksheet.md': 'worksheet',
+                  'report-example.md': 'example' };
   var key = new URLSearchParams(location.search).get('doc');
   if (!DOCS[key]) key = 'week11';
   var d = DOCS[key];
@@ -67,7 +69,7 @@
   function fix(root) {
     root.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
-      var m = h.match(/^(?:\.\/)?(README\.md|worksheet\.md)(#.*)?$/);
+      var m = h.match(/^(?:\.\/)?(README\.md|worksheet\.md|report-example\.md)(#.*)?$/);
       if (m) { a.setAttribute('href', 'guide.html?doc=' + BY_FILE[m[1]] + (m[2] || '')); return; }
       var t = h.match(/^(?:\.\.\/)+docs\/([\w-]+\.html.*)$/);
       if (t) a.setAttribute('href', t[1]);
